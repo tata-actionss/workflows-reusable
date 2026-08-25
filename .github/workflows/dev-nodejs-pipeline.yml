@@ -23,7 +23,7 @@ jobs:
     - name: list files
       run: ls -l
 
-    - name: print inputs
+    - name: print inputss
       run: | 
          echo "project name is ${{ inputs.project }}"
          echo "project component is ${{ inputs.component }}"    
