@@ -48,7 +48,7 @@ jobs:
 
     - name: Update unit tests status
       if: always()
-      uses: tata-actionss/workflows/.github/actions/update-commit-status@main
+      uses: tata-actionss/workflows-reusable/.github/actions/update-commit-status@main
       with:
         # we will pass input to action.yaml (function which proces and call api and update status)
         sha: ${{ github.sha }}
@@ -64,7 +64,7 @@ jobs:
 
     - name: Update docker build status
       if: always()
-      uses: tata-actionss/workflows/.github/actions/update-commit-status@main # here will github api and update status against tht commit id
+      uses: tata-actionss/workflows-reusable/.github/actions/update-commit-status@main # here will github api and update status against tht commit id
       with:
         # we will pass input to action.yaml (function which process and call api and update status)
         sha: ${{ github.sha }}
@@ -100,7 +100,7 @@ jobs:
 
     - name: Update scan status
       if: always()
-      uses: tata-actionss/workflows/.github/actions/update-commit-status@main
+      uses: tata-actionss/workflows-reusable/.github/actions/update-commit-status@main
       with:
         sha: ${{ github.sha }}
         state: ${{ steps.security_check.outcome }}     # success / failure / cancelled
@@ -142,6 +142,6 @@ jobs:
       uses: tata-actionss/workflows-reusable/.github/actions/update-commit-status@main
       with:
         sha: ${{ github.sha }}
-        state: ${{ steps.dev_deploy.outcome }}     # success / failure / cancelled
+        state: ${{ steps.dev_deploy.outcome }}     # success / failure / cancelled pop
         context: DEV_DEPLOY
         description: ${{ steps.dev_deploy.outcome }}     
